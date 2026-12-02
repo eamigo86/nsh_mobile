@@ -1,10 +1,8 @@
 // A bottom sheet for forms: its content is made on each opening, so drafts start fresh.
-import { type JSX, platform, Text, View } from "nsh";
+import { type JSX, Text, View } from "nsh";
 import { Sheet } from "nsh/base";
 import { Button } from "./button";
 import { Icon } from "./icon";
-
-const KEYBOARD_ROOM = platform.os === "android" ? " pb-[env(keyboard-inset-height)]" : "";
 
 export function FormSheet(props: { open: boolean; onClose: () => void; children?: JSX.Element }) {
   return (
@@ -12,7 +10,7 @@ export function FormSheet(props: { open: boolean; onClose: () => void; children?
       open={props.open}
       onOpenChange={({ open }) => !open && props.onClose()}
       closeOnSwipe
-      popupClass={`rounded-t-3xl bg-background${KEYBOARD_ROOM}`}
+      popupClass="rounded-t-3xl bg-background"
       popupStyle={{ maxHeight: "92%" }}
       backdropClass="bg-scrim"
     >
