@@ -29,6 +29,7 @@
   },
   "dependencies": {
     "nsh-icon": "^0.2.2",
-    "nsh-icon-phosphor": "^0.2.2"
+    "nsh-icon-phosphor": "^0.2.2",
+    "nsh-system-controls": "0.2"
   }
 }

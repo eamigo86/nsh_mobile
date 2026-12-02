@@ -7,9 +7,10 @@ publish = false
 [workspace]
 
 [dependencies]
-nsh-icon-phosphor = "0.2.2"
-nsh-icon = "0.2.2"
-nsh-core = "0.7.2"
+nsh-system-controls = "0.2.0"
+nsh-icon-phosphor = "0.2.3"
+nsh-icon = "0.2.3"
+nsh-core = "0.8.0"
 # SQLite compiled in (Android has no usable system one); the Db module keeps tasks and categories in it.
 rusqlite = { version = "0.42", features = ["bundled"] }
 

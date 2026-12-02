@@ -2,7 +2,7 @@
 // dialog), NSH's TimeField on desktops and the web, where DateTimePicker shows nothing. It has no tint prop, so the
 // pickers draw in the system's accent.
 import { platform } from "nsh";
-import { DateTimePicker } from "nsh/mobile";
+import { DateTimePicker } from "nsh-system-controls";
 import { TimeField } from "nsh/base";
 
 /** True where NSH's DateTimePicker draws something (the system pickers); desktops and the web have none. */

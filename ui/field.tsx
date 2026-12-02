@@ -1,7 +1,7 @@
 // Form controls: a text field, a select row and a date row, all on the same rounded surface.
 import { Text, View } from "nsh";
 import { type CalendarEntry, DatePicker, Input, Select } from "nsh/base";
-import { DateTimePicker } from "nsh/mobile";
+import { DateTimePicker } from "nsh-system-controls";
 import { MONTH_NAMES } from "../domain";
 import { TextButton } from "./button";
 import { Icon } from "./icon";

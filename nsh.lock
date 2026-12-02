@@ -3,18 +3,18 @@
   "packages": [
     {
       "name": "nsh-icon",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "source": "crates.io",
-      "checksum": "sha256-638773b01e553407287797cc85f42a697ae9f86e5189746a784d18c5eaab37ac",
-      "dir": "nsh-icon/0.2.2",
+      "checksum": "sha256-b2ea0543fbd7d2650c7c9cc26afc0c964bab2a80f3e4f70803d248d6da82906b",
+      "dir": "nsh-icon/0.2.3",
       "module": "nsh-icon"
     },
     {
       "name": "nsh-icon-phosphor",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "source": "crates.io",
-      "checksum": "sha256-48eb87ff39e0aee317058a5670cf9570a27410d0640671923a9ee9cfe351950a",
-      "dir": "nsh-icon-phosphor/0.2.2",
+      "checksum": "sha256-c7a64e35828ab68dbae5cdc511775d0075758af4e872d65f210fa5a6db7778b4",
+      "dir": "nsh-icon-phosphor/0.2.3",
       "module": "nsh-icon-phosphor/native",
       "exports": {
         "nsh-icon-phosphor": "tsx/index.ts"
@@ -22,6 +22,14 @@
       "dependencies": [
         "nsh-icon"
       ]
+    },
+    {
+      "name": "nsh-system-controls",
+      "version": "0.2.0",
+      "source": "crates.io",
+      "checksum": "sha256-0a7f5b2ee99e12ae4538a0515a480a1f5374fa1c2b2fea6cb356ef822268483f",
+      "dir": "nsh-system-controls/0.2.0",
+      "module": "nsh-system-controls"
     }
   ]
 }
