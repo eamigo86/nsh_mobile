@@ -1,6 +1,6 @@
 # NSH Todo
 
-A todo app for iOS and Android built with [NSH](https://github.com/longbridge/nsh) (Native Shell), currently version 0.8.0. The app is written in TSX.
+A todo app for iOS and Android built with [NSH](https://github.com/longbridge/nsh) (Native Shell), currently version 0.8.1. The app is written in TSX.
 
 This repository is half of an Exact vs NSH comparison: the same app was built twice, once in each framework. The Exact version lives in [exact_mobile](https://github.com/eamigo86/exact_mobile).
 
@@ -16,7 +16,7 @@ This repository is half of an Exact vs NSH comparison: the same app was built tw
 
 ## Tech stack
 
-- NSH 0.8.0: CLI, runtimes and the `nsh-core` 0.8.0 crate; the embed libraries are fetched at release `v0.8.0`
+- NSH 0.8.1: CLI, runtimes and the `nsh-core` 0.8.1 crate; the embed libraries are fetched at release `v0.8.1`
 - TypeScript/TSX for the app; Rust for the app's own crate in `rust/`
 - Storage: SQLite (`rusqlite`, bundled) through the crate's `Db` module, imported as `nshtodo/native`. Where the crate is missing (web), data falls back to NSH's `Storage`
 - Icons: `nsh-icon` with the Phosphor set (`nsh-icon-phosphor`, regular weight) through `ui/icon.tsx`; the native tab bar keeps the system's icons, since `TabBar` only takes SF Symbol / Android drawable names
@@ -92,7 +92,7 @@ The embed hosts are built with `make embed-libs`, then `make ios-host` / `make a
 
 [`odd/tasks/`](odd/tasks) holds the feature work logs written during development: objective, tasks, verification and findings for each feature.
 
-Verified so far: the iOS simulator (iOS 26.5, iPhone 17 Pro) and the Android emulator (API 35). No physical device has been tested. The `native/` embed hosts were not rebuilt on 0.6.x, 0.7.x or 0.8.0.
+Verified so far: the iOS simulator (iOS 26.5, iPhone 17 Pro) and the Android emulator (API 35). No physical device has been tested. The `native/` embed hosts were not rebuilt on 0.6.x, 0.7.x or 0.8.x.
 
 Sheets and the keyboard: since NSH 0.8.0 ([longbridge/nsh#3330](https://github.com/longbridge/nsh/pull/3330), which fixes [longbridge/nsh#3288](https://github.com/longbridge/nsh/issues/3288)) a sheet stands on the software keyboard the same way on iOS and Android, so the app no longer pads it itself. See [`odd/tasks/nsh-0-8-0.md`](odd/tasks/nsh-0-8-0.md).
 
