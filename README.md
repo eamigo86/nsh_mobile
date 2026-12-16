@@ -20,7 +20,7 @@ This repository is half of an Exact vs NSH comparison: the same app was built tw
 - TypeScript/TSX for the app; Rust for the app's own crate in `rust/`
 - Storage: SQLite (`rusqlite`, bundled) through the crate's `Db` module, imported as `nshtodo/native`. Where the crate is missing (web), data falls back to NSH's `Storage`
 - Icons: `nsh-icon` with the Phosphor set (`nsh-icon-phosphor`, regular weight) through `ui/icon.tsx`; the native tab bar keeps the system's icons, since `TabBar` only takes SF Symbol / Android drawable names
-- Date and time pickers: `DateTimePicker` from the `nsh-system-controls` nshm (NSH 0.8 moved it out of `nsh/mobile`)
+- Date and time pickers: `DateTimePicker` from the `nsh-system-controls` nshm (NSH 0.8 moved it out of `nsh/mobile`). Its Java library is also listed in `nsh.json` (`android.libraries`), because NSH 0.10.0 drops it from a module built for an earlier NSH; remove that copy when a release for NSH 0.10 is out. See [`odd/tasks/nsh-0-10-0.md`](odd/tasks/nsh-0-10-0.md)
 - Location: the crate's `Location` module (CoreLocation on iOS)
 - Network: `api.exchange.coinbase.com` and `ws-feed.exchange.coinbase.com`, declared in `nsh.json`
 
