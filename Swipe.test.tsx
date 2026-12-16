@@ -44,10 +44,7 @@ test("before the row's width is known, a drag only opens or closes, never delete
   expect(settle(0, -10, 0)).toEqual({ to: 0 });
 });
 
-// Skipped headless since NSH 0.9: the runner hit-tests views at their layout box, transforms aside, so the row
-// content (moved by translateX) still covers the actions, and a press through an interactive cover now fails with
-// ERR_NSH_TEST_COVERED (longbridge/nsh#5072). Checked on the iOS simulator and the Android emulator instead.
-test.skip("swiping left reveals Edit and Delete, and Delete removes the task", async () => {
+test("swiping left reveals Edit and Delete, and Delete removes the task", async () => {
   const app = await home();
   await swipe(app, "1", -2 * ACTION_WIDTH);
   await app.press("id:upnext-1-delete");
@@ -56,7 +53,7 @@ test.skip("swiping left reveals Edit and Delete, and Delete removes the task", a
   expect(app.shows("id:upnext-2")).toBe(true);
 });
 
-test.skip("swiping right reveals Complete, which completes the task", async () => {
+test("swiping right reveals Complete, which completes the task", async () => {
   const app = await home();
   await swipe(app, "1", ACTION_WIDTH);
   await app.press("id:upnext-1-complete");
@@ -64,7 +61,7 @@ test.skip("swiping right reveals Complete, which completes the task", async () =
   expect(app.shows("id:upnext-1")).toBe(false);
 });
 
-test.skip("Edit opens the editor for that task", async () => {
+test("Edit opens the editor for that task", async () => {
   const app = await home();
   await swipe(app, "2", -2 * ACTION_WIDTH);
   await app.press("id:upnext-2-edit");

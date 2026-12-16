@@ -7,7 +7,7 @@ NSH_HOME     ?= $(HOME)/.nsh
 ANDROID_HOME ?= $(HOME)/Library/Android/sdk
 AVD          ?= $(shell "$(ANDROID_HOME)/emulator/emulator" -list-avds 2>/dev/null | head -1)
 OUT          ?= dist
-NSH_TAG      ?= v0.9.0
+NSH_TAG      ?= v0.10.0
 LIBS         ?= native/libs
 IOS_HOST     ?= native/ios
 IOS_DERIVED  ?= $(IOS_HOST)/build
@@ -39,7 +39,7 @@ components: ## Install the iOS, Android and web runtimes
 	nsh component add ios android web
 
 update: ## Update nsh to its latest release
-	nsh update
+	nsh upgrade
 
 # --- Develop ---------------------------------------------------------------
 

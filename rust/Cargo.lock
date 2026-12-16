@@ -883,9 +883,9 @@ dependencies = [
 
 [[package]]
 name = "nsh-core"
-version = "0.9.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d347b52ef47ca3de1bbc95f616f3409116e7bc710b8ad2bd2f6865f7e12d599f"
+checksum = "e2a258a017920ed63a90526a589d1e6623241469dc7a0820b21a0141696b1252"
 dependencies = [
  "cap-std",
  "crc32fast",
@@ -917,18 +917,18 @@ dependencies = [
 
 [[package]]
 name = "nsh-icon"
-version = "0.2.3"
+version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b2ea0543fbd7d2650c7c9cc26afc0c964bab2a80f3e4f70803d248d6da82906b"
+checksum = "a432f0b1c3d327f27edc24ceef7cb7b7c964f1eea99ef06e311978ac7d2e81cf"
 dependencies = [
  "nsh-core",
 ]
 
 [[package]]
 name = "nsh-icon-phosphor"
-version = "0.2.3"
+version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c7a64e35828ab68dbae5cdc511775d0075758af4e872d65f210fa5a6db7778b4"
+checksum = "3225c9813d69d0d16e6ee0ed607ded16022eed72011e8f43dd14fe78287095ad"
 dependencies = [
  "nsh-core",
  "nsh-icon",
@@ -936,9 +936,9 @@ dependencies = [
 
 [[package]]
 name = "nsh-macros"
-version = "0.9.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c0c99d951535ff1554c865dc365a898223e0217af97f6b0449cc44a5aff9aaef"
+checksum = "cc4b36a34613dc181cca4d455e55d4fc0d8cf7b6558e8447eabe577e1392c7dc"
 dependencies = [
  "imagesize",
  "proc-macro2",
