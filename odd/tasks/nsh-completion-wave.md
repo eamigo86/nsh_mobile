@@ -52,7 +52,8 @@ into the app (2026-12-16).
 - T3, on a throwaway copy with another `id` and its own tasks, removed afterwards. iOS 26.5 simulator and Android API 35
   emulator: the checkbox and the full swipe, light and dark. iOS also: the Active filter (the row goes at once) and a
   second task completed during a wave (the touch goes through, the new wave replaces the first).
-- The packaged app was then installed on iOS over the user's: `todo.sqlite` SHA-1 unchanged.
+- The packaged app was then installed over the user's on both: on iOS `todo.sqlite` SHA-1 unchanged; on Android no shader
+  warning in the log (its wave was not played there: that app has no tasks).
 - T4, iOS simulator on an M3 Max: 60 fps, 0 dropped; the app's CPU 7-13% of one core with two short peaks near 30% (a
   picture of the page each); memory 25 -> 37 MB, back to 25 at the end; the Mac's GPU about 30 points over idle, against 3
   or 4 for a scroll. Android emulator: about 50 fps recorded, 13 janky frames of 491 (2.65%), memory 125 -> 170 MB and back.
@@ -72,3 +73,8 @@ into the app (2026-12-16).
 - The first use of the shader after an install took 1.4 s on iOS, against 0.1 s later, hence the warm-up.
 - The headless runner never fires `onReady`, and ends animations at each step unless the clock is paused.
 - The shader of the test project read past the edges of the page (black); it showed only over a light background.
+
+## Progress
+
+T1-T5 done on `feat/completion-wave`: `233d68e`. Next: the user's decision on merging and pushing, and on reporting the two
+findings about the iOS picture to NSH.
