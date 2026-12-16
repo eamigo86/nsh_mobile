@@ -31,6 +31,7 @@ import { SelectRow } from "../ui/field";
 import { Icon } from "../ui/icon";
 import { motion } from "../ui/motion";
 import { heroLinear } from "../ui/surfaces";
+import { sendWave } from "../ui/wave-layer";
 import { Title } from "./Title";
 
 const LABELS: Record<Status, string> = { all: "All", active: "Active", done: "Done", today: "Today", overdue: "Overdue" };
@@ -93,7 +94,11 @@ function TaskRow(props: { task: () => Task; onOpen: () => void }) {
             testID={`done-${task().id}`}
             checked={task().done}
             label={`Done: ${task().title}`}
-            onChange={(done) => setDone(task().id, done)}
+            onChange={(done, box) => {
+              const { id } = task();
+              if (done) void sendWave(box, () => setDone(id, true));
+              else setDone(id, false);
+            }}
           />
           <Button testID={`open-${task().id}`} onPress={props.onOpen} class={`min-h-11 flex-1 flex-row items-center gap-2 ${motion.fade}`}>
             <ColorDot color={categoryOf(allCategories(), task().categoryId)?.color ?? null} class="size-2.5" />

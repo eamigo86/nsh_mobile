@@ -12,6 +12,7 @@ import { Settings } from "./pages/Settings";
 import { Tasks } from "./pages/Tasks";
 import { Icon, type IconName } from "./ui/icon";
 import { Splash } from "./ui/splash";
+import { WaveLayer } from "./ui/wave-layer";
 import { currentTab, finishOnboarding, isReady, onboardingVisible, setTab, type Tab as TabName, TABS } from "./store";
 
 // SF Symbols on iOS; the system's own drawables on Android (the app ships none).
@@ -73,6 +74,7 @@ function Shell() {
           <Settings />
         </If>
       </View>
+      <WaveLayer />
       <If when={NATIVE_BAR}>
         <TabBar
           items={TABS.map((t) => ({ title: TITLES[t], icon: ICONS[t] }))}

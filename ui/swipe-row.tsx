@@ -1,6 +1,6 @@
 // A row with swipe actions: right reveals Complete, left reveals Edit and Delete (Delete outermost). The drag is
 // native (`pan` drives an animated value on the UI thread); JS only decides where the row settles on release.
-import { batch, createAnimatedValue, effect, signal, type JSX, View } from "nsh";
+import { batch, createAnimatedValue, effect, signal, type JSX, View, type ViewRef } from "nsh";
 import { Button } from "nsh/base";
 import { Icon, type IconName } from "./icon";
 import { ACTION_WIDTH, settle, type SwipeFull } from "./swipe";
@@ -11,7 +11,8 @@ const openId = signal("");
 export function SwipeRow(props: {
   id: string;
   testID: string;
-  onComplete: () => void;
+  /** `from`: the view of the Complete action, to send a wave from. */
+  onComplete: (from: ViewRef) => void;
   onEdit: () => void;
   onDelete: () => void;
   children?: JSX.Element;
@@ -30,16 +31,18 @@ export function SwipeRow(props: {
   effect(() => {
     if (openId() !== props.id && rested() !== 0) close();
   });
+  let completeAction!: ViewRef;
+  const complete = () => props.onComplete(completeAction);
   const act = (run: () => void) => () => {
     close();
     run();
   };
-  const finish = (full: SwipeFull) => void moveTo(full === "complete" ? width : -width).then(() => (full === "complete" ? props.onComplete() : props.onDelete()));
+  const finish = (full: SwipeFull) => void moveTo(full === "complete" ? width : -width).then(() => (full === "complete" ? complete() : props.onDelete()));
 
   return (
     <View class="overflow-hidden bg-card" testID={props.testID} onLayout={(e) => (width = e.bounds.size.width)}>
-      <View class="absolute inset-y-1 left-0 flex-row">
-        <Action icon="check" label="Complete" enabled={rested() > 0} testID={`${props.testID}-complete`} class="bg-swipe-complete" onPress={act(props.onComplete)} />
+      <View ref={completeAction} class="absolute inset-y-1 left-0 flex-row">
+        <Action icon="check" label="Complete" enabled={rested() > 0} testID={`${props.testID}-complete`} class="bg-swipe-complete" onPress={act(complete)} />
       </View>
       <View class="absolute inset-y-1 right-0 flex-row gap-2">
         <Action icon="edit" label="Edit" enabled={rested() < 0} testID={`${props.testID}-edit`} class="bg-swipe-edit" onPress={act(props.onEdit)} />
@@ -52,7 +55,7 @@ export function SwipeRow(props: {
           { name: "edit", label: "Edit" },
           { name: "delete", label: "Delete" },
         ]}
-        onAccessibilityAction={(e) => ({ complete: props.onComplete, edit: props.onEdit, delete: props.onDelete } as Record<string, () => void>)[e.actionName]?.()}
+        onAccessibilityAction={(e) => ({ complete, edit: props.onEdit, delete: props.onDelete } as Record<string, () => void>)[e.actionName]?.()}
         pan={{ x }}
         panActivation={{ activeOffsetX: 10, failOffsetY: 10 }}
         style={{ transform: [{ translateX: x }] }}

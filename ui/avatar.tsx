@@ -16,7 +16,8 @@ const SIZES = {
 export function Avatar(props: { testID: string; photoID: string; size: keyof typeof SIZES; label?: string; onPress?: () => void }) {
   const look = SIZES[props.size];
   const face = (
-    <View class={`items-center justify-center overflow-hidden rounded-full ${look.box}`} style={{ backgroundImage: heroLinear() }}>
+    <View class={`items-center justify-center overflow-hidden rounded-full ${look.box}`}>
+      <View class="absolute inset-0" style={{ backgroundImage: heroLinear() }} />
       <If
         when={photoUri() !== ""}
         else={

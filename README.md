@@ -8,6 +8,7 @@ This repository is half of an Exact vs NSH comparison: the same app was built tw
 
 - Home with a progress ring and an "Up next" list; rows swipe to Complete, Edit or Delete
 - Tasks with status filters and a category filter
+- Completing a task sends a wave of light across the screen (a GPU shader ported from Distortion Waves by Jakub Antalik, MIT; notice in `ui/wave.ts`)
 - New/Edit task sheet with a due date and time
 - Categories with colors
 - Market tab with a live BTC-USD candlestick chart (Coinbase REST history plus WebSocket ticks)
@@ -65,7 +66,7 @@ make check   # type-check the app (nsh check)
 make test    # run the *.test.tsx files headless (nsh test)
 ```
 
-The tests cover the app screens and flows (`App`, `Onboarding`, `Swipe`, `DueDate`, `TimePicker`), appearance, avatar, SQLite storage, location, and the Market page and its data (`Market`, `MarketData`).
+The tests cover the app screens and flows (`App`, `Onboarding`, `Swipe`, `DueDate`, `TimePicker`), appearance, avatar, SQLite storage, location, and the Market page and its data (`Market`, `MarketData`), and the wave of a completed task (`Wave`).
 
 ## Project structure
 

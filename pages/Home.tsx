@@ -9,6 +9,7 @@ import { Icon, type IconName } from "../ui/icon";
 import { Ring } from "../ui/ring";
 import { glassFallback, glassStyle, heroMesh } from "../ui/surfaces";
 import { SwipeRow } from "../ui/swipe-row";
+import { sendWave } from "../ui/wave-layer";
 import { Title } from "./Title";
 
 export function Home() {
@@ -24,7 +25,8 @@ export function Home() {
       <Title>Home</Title>
       <Scroll class="flex-1">
         <View class="gap-5 pb-6">
-          <View class="mx-4 mt-2 gap-4 rounded-4xl bg-hero-base p-5" style={{ backgroundImage: heroMesh() }} testID="hero">
+          <View class="mx-4 mt-2 gap-4 rounded-4xl bg-hero-base p-5" testID="hero">
+            <View class="absolute inset-0 rounded-4xl" style={{ backgroundImage: heroMesh() }} />
             <View class="flex-row items-center gap-3">
               <Avatar testID="home-avatar" photoID="home-avatar-photo" size="sm" />
               <View class="flex-1" testID="greeting">
@@ -57,7 +59,10 @@ export function Home() {
                 <SwipeRow
                   id={task().id}
                   testID={`upnext-${task().id}`}
-                  onComplete={() => setDone(task().id, true)}
+                  onComplete={(from) => {
+                    const { id } = task();
+                    void sendWave(from, () => setDone(id, true));
+                  }}
                   onEdit={() => editing.set(task())}
                   onDelete={() => removeTask(task().id)}
                 >
