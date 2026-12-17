@@ -76,5 +76,6 @@ into the app (2026-12-16).
 
 ## Progress
 
-T1-T5 done on `feat/completion-wave`: `233d68e`. Next: the user's decision on merging and pushing, and on reporting the two
-findings about the iOS picture to NSH.
+T1-T5 done: `233d68e`, merged into `main` by fast-forward and pushed on 2026-12-16 (`make check` clean, 122 tests pass on
+`main`). Next: the user's decision on reporting the two findings about the iOS picture to NSH. Not checked yet: a physical
+device.
