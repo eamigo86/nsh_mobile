@@ -48,8 +48,8 @@ function fakeDb(seed: { version?: number; tasks?: Task[]; categories?: Category[
   return { state, calls, modules };
 }
 
-const launch = (db: ReturnType<typeof fakeDb>, storage: Record<string, string> = RETURNING) =>
-  launchApp({ clock: { time: new Date(2026, 2, 15, 12, 0, 0) }, storage, modules: db.modules });
+const launch = (db: ReturnType<typeof fakeDb>, storage: Record<string, string> = RETURNING, platform?: "web") =>
+  launchApp({ clock: { time: new Date(2026, 2, 15, 12, 0, 0) }, storage, modules: db.modules, ...(platform && { platform }) });
 const tab = (app: App, name: "home" | "tasks" | "categories" | "settings") => app.openWithUrl(`nshtodo://${name}`);
 const blob = (app: App) => JSON.parse(app.storage()[KEY] ?? "{}");
 const names = (db: ReturnType<typeof fakeDb>) => db.calls.map((c) => c[0]);
@@ -72,9 +72,14 @@ test("the database is opened first, with the data directory (an empty text where
   const db = fakeDb();
   const app = await launch(db);
   await tab(app, "tasks");
-  expect(db.calls[0]).toEqual(["open", ""]);
+  expect(db.calls[0]?.[0]).toBe("open");
+  expect(String(db.calls[0]?.[1])).toMatch(/^\/./);
   expect(names(db).slice(1)).toContain("version");
   expect(app.shows("id:add-task")).toBe(true);
+
+  const web = fakeDb();
+  await launch(web, RETURNING, "web");
+  expect(web.calls[0]).toEqual(["open", ""]);
 });
 
 test("a database that cannot be opened leaves tasks and categories in the Storage blob", async () => {
@@ -177,7 +182,7 @@ test("a category is added through the module and a duplicate is refused without 
   expect(db.state.categories.length).toBe(2);
 });
 
-test("without the module the Storage blob keeps everything, as before", async () => {
+test("without a database the Storage blob keeps everything, as before", async () => {
   const app = await launchApp({ clock: { time: new Date(2026, 2, 15, 12, 0, 0) }, storage: RETURNING });
   await tab(app, "tasks");
   await app.press("id:add-task");

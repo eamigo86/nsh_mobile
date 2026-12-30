@@ -3,9 +3,9 @@
 import { expect, open, test } from "nsh/test";
 import type { App } from "nsh/test";
 import { parseSaved } from "./domain";
-import { KEY, RETURNING } from "./testing";
+import { KEY, RETURNING, withoutDb } from "./testing";
 const launch = (storage?: Record<string, string> | null, reducedMotion = false) =>
-  open("./App.tsx", { clock: { time: new Date(2026, 2, 15, 12, 0, 0) }, storage: storage ?? null, reducedMotion });
+  open("./App.tsx", { clock: { time: new Date(2026, 2, 15, 12, 0, 0) }, storage: storage ?? null, reducedMotion, modules: withoutDb() });
 const saved = (app: App) => JSON.parse(app.storage()[KEY] ?? "{}");
 
 /** Waits out the splash and lands on the page the app chose. */

@@ -1,6 +1,6 @@
 # NSH Todo
 
-A todo app for iOS and Android built with [NSH](https://github.com/longbridge/nsh) (Native Shell), currently version 0.11.1. The app is written in TSX.
+A todo app for iOS and Android built with [NSH](https://github.com/longbridge/nsh) (Native Shell), currently version 0.12.0. The app is written in TSX.
 
 This repository is half of an Exact vs NSH comparison: the same app was built twice, once in each framework. The Exact version lives in [exact_mobile](https://github.com/eamigo86/exact_mobile).
 
@@ -17,11 +17,11 @@ This repository is half of an Exact vs NSH comparison: the same app was built tw
 
 ## Tech stack
 
-- NSH 0.11.1: CLI, runtimes and the `nsh-core` 0.11.1 crate; the embed libraries are fetched at release `v0.11.1`
+- NSH 0.12.0: CLI, runtimes and the `nsh-core` 0.12.0 crate; the embed libraries are fetched at release `v0.12.0`
 - TypeScript/TSX for the app; Rust for the app's own crate in `rust/`
 - Storage: SQLite (`rusqlite`, bundled) through the crate's `Db` module, imported as `nshtodo/native`. Where the crate is missing (web), data falls back to NSH's `Storage`
 - Icons: `nsh-icon` with the Phosphor set (`nsh-icon-phosphor`, regular weight) through `ui/icon.tsx`; the native tab bar keeps the system's icons, since `TabBar` only takes SF Symbol / Android drawable names
-- Date and time pickers: `DateTimePicker` from the `nsh-system-controls` nshm (NSH 0.8 moved it out of `nsh/mobile`). Its Java library is also listed in `nsh.json` (`android.libraries`), because NSH drops it (0.10.0 to 0.11.1) from a module built for an earlier NSH; remove that copy when a release for the current NSH is out. See [`odd/tasks/nsh-0-10-0.md`](odd/tasks/nsh-0-10-0.md) and [`odd/tasks/nsh-0-11-0.md`](odd/tasks/nsh-0-11-0.md)
+- Date and time pickers: `DateTimePicker` from the `nsh-system-controls` nshm (NSH 0.8 moved it out of `nsh/mobile`). Its Java library is also listed in `nsh.json` (`android.libraries`), because NSH drops it (0.10.0 to 0.12.0) from a module built for an earlier NSH; remove that copy when a release for the current NSH is out. See [`odd/tasks/nsh-0-10-0.md`](odd/tasks/nsh-0-10-0.md) and [`odd/tasks/nsh-0-11-0.md`](odd/tasks/nsh-0-11-0.md)
 - Location: the crate's `Location` module (CoreLocation on iOS)
 - Network: `api.exchange.coinbase.com` and `ws-feed.exchange.coinbase.com`, declared in `nsh.json`
 
